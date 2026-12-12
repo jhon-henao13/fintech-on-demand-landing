@@ -121,7 +121,7 @@ export default function ContactModal({ isOpen, onClose, initialEmail = '' }) {
     salesforceBody.append('state_code', selectedState);
     salesforceBody.append('00NQP000007m9Mm', SF_EMPLOYEES_MAP[formData.empleados] || '<10');
     formData.productos.forEach(prod => salesforceBody.append('00NQP000000QQlP', prod));
-    salesforceBody.append('lead_source', 'Website');
+    salesforceBody.append('lead_source', 'Google Ads');
 
     try {
       await fetch('https://webto.salesforce.com/servlet/servlet.WebToLead', {
