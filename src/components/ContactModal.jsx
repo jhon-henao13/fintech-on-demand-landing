@@ -42,8 +42,7 @@ export default function ContactModal({ isOpen, onClose, initialEmail = '' }) {
 
   const [formData, setFormData] = useState({
     nombre: '', apellido: '', correo: '', celular: '',
-    empresa: '', estado: '', empleados: '11-50', puesto: '',
-    productos: []
+    empresa: '', estado: '', empleados: '11-50', puesto: ''
   });
 
   useEffect(() => {
@@ -62,14 +61,7 @@ export default function ContactModal({ isOpen, onClose, initialEmail = '' }) {
     if (errorMsg) setErrorMsg('');
   };
 
-  const handleProductToggle = (product) => {
-    setFormData(prev => {
-      const exists = prev.productos.includes(product);
-      const updated = exists ? prev.productos.filter(p => p !== product) : [...prev.productos, product];
-      return { ...prev, productos: updated };
-    });
-    if (errorMsg) setErrorMsg('');
-  };
+  
 
   const handleNextStep = (e) => {
     e.preventDefault();
@@ -97,10 +89,8 @@ export default function ContactModal({ isOpen, onClose, initialEmail = '' }) {
       setErrorMsg('Por favor completa todos los campos obligatorios de tu empresa.');
       return;
     }
-    if (formData.productos.length === 0) {
-      setErrorMsg('Por favor selecciona al menos un producto de tu interés.');
-      return;
-    }
+
+    
     const selectedState = SF_STATE_DATA[formData.estado];
     if (!selectedState) {
       setErrorMsg('El estado seleccionado no es válido.');
@@ -120,7 +110,8 @@ export default function ContactModal({ isOpen, onClose, initialEmail = '' }) {
     salesforceBody.append('company', formData.empresa);
     salesforceBody.append('state_code', selectedState);
     salesforceBody.append('00NQP000007m9Mm', SF_EMPLOYEES_MAP[formData.empleados] || '<10');
-    formData.productos.forEach(prod => salesforceBody.append('00NQP000000QQlP', prod));
+    // Tipo de servicio fijo para esta landing (sin preguntar al usuario)
+    salesforceBody.append('00NQP000000QQlP', 'Travex');
     salesforceBody.append('lead_source', 'Google Ads');
 
     try {
@@ -189,6 +180,8 @@ export default function ContactModal({ isOpen, onClose, initialEmail = '' }) {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+
                   <div>
                     <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Nombre *</label>
                     <input type="text" name="nombre" required value={formData.nombre} onChange={handleChange}
@@ -276,27 +269,7 @@ export default function ContactModal({ isOpen, onClose, initialEmail = '' }) {
                   </div>
                 </div>
 
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                    Producto de interés (puedes elegir varios) *
-                  </label>
-                  <div className="grid grid-cols-3 gap-2.5">
-                    {['Despensa', 'Combustible', 'Premios'].map(prod => {
-                      const isSelected = formData.productos.includes(prod);
-                      return (
-                        <button key={prod} type="button" onClick={() => handleProductToggle(prod)}
-                          className={`py-2.5 px-2 rounded-xl border text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 ${
-                            isSelected
-                              ? 'bg-brand-darkblue border-brand-darkblue text-white shadow-md'
-                              : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
-                          }`}>
-                          <span className="text-xs">{isSelected ? '✓' : '+'}</span>
-                          {prod}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
+                
 
                 {errorMsg && <p className="text-red-500 text-xs font-medium pt-1">⚠️ {errorMsg}</p>}
 
