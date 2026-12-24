@@ -111,7 +111,7 @@ export default function ContactModal({ isOpen, onClose, initialEmail = '' }) {
     salesforceBody.append('state_code', selectedState);
     salesforceBody.append('00NQP000007m9Mm', SF_EMPLOYEES_MAP[formData.empleados] || '<10');
     // Tipo de servicio fijo para esta landing (sin preguntar al usuario)
-    salesforceBody.append('00NQP000000QQlP', 'Travex');
+    salesforceBody.append('00NQP000000QQlP', 'Avanzado');
     salesforceBody.append('lead_source', 'Google Ads');
 
     try {
